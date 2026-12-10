@@ -131,7 +131,18 @@ export function Footer() {
 
       <div className="relative mx-auto flex max-w-[1500px] flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-ash sm:flex-row sm:items-center md:px-10">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <p>© 2026 The Smile World. All Rights Reserved.</p>
+          <p>
+            © 2026 The Smile World. All Rights Reserved by{" "}
+            <a
+              href="https://chetanthakor.vercel.app/"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="link-u font-medium text-charcoal hover:text-mauve"
+            >
+              Chetan
+            </a>
+            .
+          </p>
           <div className="flex items-center gap-3 text-charcoal/70">
             <button type="button" onClick={() => setLegalDoc("privacy")} className="link-u hover:text-charcoal">
               Privacy Policy
