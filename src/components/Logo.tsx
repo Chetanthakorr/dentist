@@ -1,8 +1,8 @@
 import { cn } from "@/utils/cn";
+import clinicLogo from "@/assets/img/the-smile-world-logo.webp";
 
 /**
- * Vector lock-up of The Smile World mark (tooth + smile) with wordmark.
- * Colours are driven by `tone` so the artwork is never distorted or recoloured outside the brand palette.
+ * Vector mark of The Smile World (tooth + smile) used as a compact icon in cards and 3D viewer fallback.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -16,25 +16,18 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ tone = "dark", className, compact = false }: { tone?: "dark" | "light"; className?: string; compact?: boolean }) {
+export function Logo({ className, compact = false }: { tone?: "dark" | "light"; className?: string; compact?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className="h-8 w-auto md:h-9" />
-      <span className="flex flex-col leading-none">
-        <span className={cn("font-display text-[1.45rem] leading-[0.95] tracking-tight md:text-[1.6rem]", tone === "light" ? "text-white" : "text-charcoal")}>
-          The Smile World
-        </span>
-        {!compact && (
-          <span
-            className={cn(
-              "mt-1 text-[0.5rem] font-semibold uppercase tracking-[0.28em] md:text-[0.54rem]",
-              tone === "light" ? "text-mauve-light" : "text-mauve"
-            )}
-          >
-            Advanced Dental Care
-          </span>
+    <span className={cn("inline-flex items-center", className)}>
+      <img
+        src={clinicLogo}
+        alt="The Smile World – Advanced Dental Care"
+        className={cn(
+          "w-auto object-contain transition-[height] duration-500 ease-expo",
+          compact ? "h-8 md:h-9" : "h-10 md:h-12"
         )}
-      </span>
+        decoding="async"
+      />
     </span>
   );
 }
