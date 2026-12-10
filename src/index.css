@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+/* ---------- Fonts (latin subsets only, bundled & inlined) ---------- */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Manrope Variable";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* ---------- Brand tokens ---------- */
+@theme {
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-mauve: #99506d;
+  --color-mauve-dark: #7d3f58;
+  --color-mauve-light: #d9b4c5;
+  --color-mauve-100: #ebdce3;
+  --color-mauve-50: #f5edf1;
+
+  --color-charcoal: #2a2a28;
+  --color-charcoal-soft: #353533;
+  --color-charcoal-line: #494743;
+
+  --color-paper: #f6f1f3;
+  --color-paper-deep: #ece4e8;
+  --color-ash: #6a6864;
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-mauve);
+    color: #fff;
+  }
+  img {
+    max-width: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mauve);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-mauve-light);
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* ---------- Scroll states ---------- */
+html.is-locked {
+  overflow: hidden;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+/* ---------- Typography helpers ---------- */
+.split-mask {
+  padding-top: 0.09em;
+  padding-bottom: 0.14em;
+  margin-top: -0.09em;
+  margin-bottom: -0.14em;
+}
+.stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+.link-u {
+  position: relative;
+  display: inline-block;
+}
+.link-u::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-expo);
+}
+.link-u:hover::after,
+.link-u:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Section overlap system ---------- */
+.section-overlap {
+  position: relative;
+  margin-top: -2.5rem;
+  border-top-left-radius: 2.5rem;
+  border-top-right-radius: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .section-overlap {
+    margin-top: -3.5rem;
+    border-top-left-radius: 3.5rem;
+    border-top-right-radius: 3.5rem;
+  }
+}
+
+/* ---------- Custom cursor (desktop fine pointers, drag zones only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  [data-cursor] {
+    cursor: none;
+  }
+}
+
+/* ---------- Service illustrations ---------- */
+.illus .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.svc-card:hover .illus .draw,
+.svc-card[data-active="true"] .illus .draw {
+  animation: draw 1.2s var(--ease-expo) both;
+}
+.illus .accent {
+  transition: transform 0.8s var(--ease-expo), opacity 0.6s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.svc-card:hover .illus .accent,
+.svc-card[data-active="true"] .illus .accent {
+  transform: translateY(-4px) scale(1.06);
+}
+.illus .fillshape {
+  opacity: 0.12;
+  transition: opacity 0.6s ease;
+}
+.svc-card:hover .illus .fillshape,
+.svc-card[data-active="true"] .illus .fillshape {
+  opacity: 0.9;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Misc motion ---------- */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.5deg);
+  }
+}
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tick {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.swap-in {
+  animation: swap-in 0.8s var(--ease-expo) both;
+}
+.anim-floaty {
+  animation: floaty 9s ease-in-out infinite;
+}
+.anim-cue {
+  animation: cue 2.4s ease-in-out infinite;
+}
+.anim-marquee {
+  animation: marquee 38s linear infinite;
+}
+[data-paused="true"] .anim-floaty,
+[data-paused="true"] .anim-cue,
+[data-paused="true"] .anim-marquee {
+  animation-play-state: paused;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-floaty,
+  .anim-marquee,
+  .anim-cue {
+    animation: none !important;
+  }
+}
